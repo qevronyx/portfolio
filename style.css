@@ -129,6 +129,16 @@ a { color: inherit; }
 }
 .game-shot .p1 { left: 30%; background: #ffe14d; }
 .game-shot .p2 { left: 60%; background: #ff5a8a; }
+.coffee-shot { background: linear-gradient(#f2ece4, #d9c3a8); overflow: hidden; justify-content: center; align-items: center; }
+.coffee-shot .orbit {
+  position: absolute; left: 50%; top: 58%; width: 82%; height: 64px; translate: -50% -50%;
+  border: 3px solid #e8a15a; border-radius: 50%; box-shadow: 0 0 18px #f3b878;
+}
+.coffee-shot .bag { position: relative; width: 62px; height: 92px; border-radius: 8px 8px 6px 6px; background: #e7dcc9; box-shadow: 0 10px 18px -8px rgba(47, 34, 25, .5); }
+.coffee-shot .bag::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 16px; height: 18px; border-radius: 3px; background: #7a8a5c; }
+.coffee-shot .b1, .coffee-shot .b3 { width: 46px; height: 70px; background: #8b5e3c; opacity: .9; }
+.coffee-shot .b1::after, .coffee-shot .b3::after { left: 7px; right: 7px; bottom: 12px; height: 13px; background: #d98c4a; }
+.coffee-shot .b2 { width: 70px; height: 104px; margin: 0 14px; }
 
 /* ===== Навички ===== */
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; }
