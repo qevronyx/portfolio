@@ -46,5 +46,6 @@
 ## Справжні дані
 - MenuQR: https://menuqr-yura.netlify.app/
 - Лендинг Oat & Ember: https://qevronyx.github.io/oat-ember/ (код у ../landing, репозиторій qevronyx/oat-ember)
+- Трекер звичок Orbit: https://qevronyx.github.io/orbit/ (код у ../orbit, репозиторій qevronyx/orbit). Постер на canvas: posterOrbit().
 - Гра: 3D-гра з руйнуванням світу, .exe для ПК, онлайн-режим. Лаунчер — посилання на Google Drive в `ITEMS` і `index.html`.
 - Ім'я: yr. Telegram: @avryndex.

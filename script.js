@@ -9,7 +9,7 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ===================================================================
-  // Зміст: 3 мої проєкти + 7 концептів з лабораторії
+  // Зміст: 4 мої проєкти + 6 концептів з лабораторії
   // ===================================================================
   const CDN = "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/";
   const proxy = (url, w) => `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(url)}&w=${w}&q=85`;
@@ -36,13 +36,18 @@
       tags: ["Лендинг", "Three.js", "WebGL", "Анімації"],
       go: ["https://qevronyx.github.io/oat-ember/", "Відкрити лендинг ↗"],
     },
-    { code: "GLT PRFL", kind: "EXPERIMENT 04 · КОНЦЕПТ", img: lab("115951_dfbb63e2-69b4-466d-9ad7-f4f7de9cd24c"), desc: "<p>Портрет, розірваний власними артефактами стиснення.</p>" + LAB_NOTE, tags: ["Glitch", "Shader"] },
-    { code: "NBL BLB", kind: "EXPERIMENT 05 · КОНЦЕПТ", img: lab("115952_fa09b8fe-2f53-4d81-9284-5d78071532bd"), desc: "<p>Рідка метакуля, що перебудовується навколо крихітної туманності.</p>" + LAB_NOTE, tags: ["Metaball", "Raymarch"] },
-    { code: "DTH FRM", kind: "EXPERIMENT 06 · КОНЦЕПТ", img: lab("115951_23ecfa34-c7f3-4075-8dcb-d8e0e502fcba"), desc: "<p>Портрети, зібрані заново з блоків упорядкованого дизерингу.</p>" + LAB_NOTE, tags: ["Dither", "1-bit"] },
-    { code: "PXL GLPH", kind: "EXPERIMENT 07 · КОНЦЕПТ", img: lab("115844_f4f7427a-8b16-4e63-aa5c-b27873498709"), desc: "<p>8-бітний рушій гліфів, що перетворює звук на піксельний знак.</p>" + LAB_NOTE, tags: ["Pixel", "Audio"] },
-    { code: "CHR KNOT", kind: "EXPERIMENT 08 · КОНЦЕПТ", img: lab("115845_9e7421de-5902-47f8-81a3-d02392c56fb0"), desc: "<p>Нескінченний хромований вузол, що зав'язується наново в реальному часі.</p>" + LAB_NOTE, tags: ["Chrome", "Real-time"] },
-    { code: "MLT SPHR", kind: "EXPERIMENT 09 · КОНЦЕПТ", img: lab("115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb"), desc: "<p>Каркасна планета, що тане в неонову калюжу.</p>" + LAB_NOTE, tags: ["Wireframe", "Neon"] },
-    { code: "HEX 7F", kind: "EXPERIMENT 10 · КОНЦЕПТ", img: lab("115845_bc9dcc9e-09cd-4e45-9072-8d19420c45ac"), desc: "<p>Шістнадцяткові числа, порізані, зглітчені й розтровані.</p>" + LAB_NOTE, tags: ["Type", "Halftone"] },
+    {
+      code: "ORBT HBT", name: "Orbit", kind: "PROJECT 04 · APP", poster: "orbit",
+      desc: "<p>Особистий трекер звичок у стилі космосу: над горизонтом світиться червона планета, а звички живуть у скляних картках.</p><p>Відмітка за день одним натиском, серії днів поспіль, графік тижня й календар місяця. Без реєстрації: усе зберігається в браузері.</p>",
+      tags: ["React", "Vite", "WebGL", "Трекер"],
+      go: ["https://qevronyx.github.io/orbit/", "Відкрити трекер ↗"],
+    },
+    { code: "GLT PRFL", kind: "EXPERIMENT 05 · КОНЦЕПТ", img: lab("115951_dfbb63e2-69b4-466d-9ad7-f4f7de9cd24c"), desc: "<p>Портрет, розірваний власними артефактами стиснення.</p>" + LAB_NOTE, tags: ["Glitch", "Shader"] },
+    { code: "NBL BLB", kind: "EXPERIMENT 06 · КОНЦЕПТ", img: lab("115952_fa09b8fe-2f53-4d81-9284-5d78071532bd"), desc: "<p>Рідка метакуля, що перебудовується навколо крихітної туманності.</p>" + LAB_NOTE, tags: ["Metaball", "Raymarch"] },
+    { code: "DTH FRM", kind: "EXPERIMENT 07 · КОНЦЕПТ", img: lab("115951_23ecfa34-c7f3-4075-8dcb-d8e0e502fcba"), desc: "<p>Портрети, зібрані заново з блоків упорядкованого дизерингу.</p>" + LAB_NOTE, tags: ["Dither", "1-bit"] },
+    { code: "PXL GLPH", kind: "EXPERIMENT 08 · КОНЦЕПТ", img: lab("115844_f4f7427a-8b16-4e63-aa5c-b27873498709"), desc: "<p>8-бітний рушій гліфів, що перетворює звук на піксельний знак.</p>" + LAB_NOTE, tags: ["Pixel", "Audio"] },
+    { code: "CHR KNOT", kind: "EXPERIMENT 09 · КОНЦЕПТ", img: lab("115845_9e7421de-5902-47f8-81a3-d02392c56fb0"), desc: "<p>Нескінченний хромований вузол, що зав'язується наново в реальному часі.</p>" + LAB_NOTE, tags: ["Chrome", "Real-time"] },
+    { code: "MLT SPHR", kind: "EXPERIMENT 10 · КОНЦЕПТ", img: lab("115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb"), desc: "<p>Каркасна планета, що тане в неонову калюжу.</p>" + LAB_NOTE, tags: ["Wireframe", "Neon"] },
   ];
   ITEMS.forEach((it) => { it.name ??= it.code; });
   const N = ITEMS.length, COPIES = 3;
@@ -57,7 +62,7 @@
   };
 
   // ===================================================================
-  // Постери для MenuQR і гри (малюються на canvas, скриншотів поки немає)
+  // Постери для MenuQR, гри й Orbit (малюються на canvas, скриншотів поки немає)
   // ===================================================================
   const PW = 800, PH = 1176;
   function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
@@ -97,6 +102,49 @@
     x.fillStyle = "rgba(244,242,255,.78)"; x.font = '400 22px "JetBrains Mono"';
     x.fillText("MENU/QR", 56, 150); x.textAlign = "right"; x.fillText("UA · EN", PW - 56, 150);
     x.textAlign = "left"; x.fillText("SCAN → MENU", 56, PH - 120); x.textAlign = "right"; x.fillText("7 ДНІВ FREE", PW - 56, PH - 120);
+    return c;
+  }
+
+  function posterOrbit() {
+    const c = canvas(), x = c.getContext("2d"), r = rng(11);
+    x.fillStyle = "#060203"; x.fillRect(0, 0, PW, PH);
+    for (let i = 0; i < 110; i++) { x.fillStyle = `rgba(255,220,226,${.2 + r() * .6})`; x.fillRect(r() * PW, r() * PH, 2.5, 2.5); }
+    // Велика планета зверху і світло під нею
+    const R = 760, cx = PW / 2, cy = 640 - R;
+    const atm = x.createRadialGradient(cx, cy, R * .92, cx, cy, R * 1.12);
+    atm.addColorStop(0, "rgba(255,60,80,.9)"); atm.addColorStop(.45, "rgba(255,40,70,.35)"); atm.addColorStop(1, "rgba(255,40,70,0)");
+    x.fillStyle = atm; x.fillRect(0, 0, PW, 900);
+    const body = x.createRadialGradient(cx, cy + R * .2, R * .4, cx, cy, R);
+    body.addColorStop(0, "#050102"); body.addColorStop(.72, "#1d0307"); body.addColorStop(.93, "#a3122a"); body.addColorStop(1, "#ff6a7c");
+    x.fillStyle = body; x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.fill();
+    const band = x.createLinearGradient(0, 900, 0, 1100);
+    band.addColorStop(0, "rgba(255,40,70,0)"); band.addColorStop(.6, "rgba(255,50,80,.75)"); band.addColorStop(1, "rgba(255,40,70,.15)");
+    x.fillStyle = band; x.fillRect(0, 900, PW, 276);
+    // Скляна картка «Сьогодні»
+    const gx = 140, gy = 520, gw = 520, gh = 440;
+    x.fillStyle = "rgba(255,110,124,.2)"; x.strokeStyle = "rgba(255,180,188,.45)"; x.lineWidth = 2;
+    x.beginPath(); x.roundRect(gx, gy, gw, gh, 34); x.fill(); x.stroke();
+    x.fillStyle = "rgba(255,236,239,.8)"; x.font = '400 24px "JetBrains Mono"'; x.textBaseline = "middle"; x.textAlign = "left";
+    x.fillText("СЬОГОДНІ", gx + 36, gy + 52);
+    x.fillStyle = "#fff"; x.font = '300 92px "JetBrains Mono"'; x.fillText("4", gx + 34, gy + 130);
+    x.fillStyle = "rgba(255,228,232,.6)"; x.font = '300 40px "JetBrains Mono"'; x.fillText("/ 6", gx + 100, gy + 142);
+    const rx = gx + gw - 100, ry = gy + 112;
+    x.lineWidth = 14; x.lineCap = "round";
+    x.strokeStyle = "rgba(255,150,162,.2)"; x.beginPath(); x.arc(rx, ry, 56, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = "#ff5b6c"; x.beginPath(); x.arc(rx, ry, 56, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * 4 / 6); x.stroke();
+    [["#ff4d5e", 1], ["#ff8fa3", 1], ["#ffb36b", 0]].forEach(([col, on], k) => {
+      const y = gy + 220 + k * 70;
+      x.fillStyle = "rgba(10,3,5,.45)"; x.beginPath(); x.roundRect(gx + 30, y, gw - 60, 56, 16); x.fill();
+      x.fillStyle = col; x.globalAlpha = .35; x.beginPath(); x.roundRect(gx + 44, y + 10, 36, 36, 10); x.fill(); x.globalAlpha = 1;
+      x.fillStyle = "rgba(255,236,239,.75)"; x.fillRect(gx + 100, y + 22, 170 - k * 30, 12);
+      const kx = gx + gw - 70, ky = y + 28;
+      x.lineWidth = 3; x.strokeStyle = col; x.beginPath(); x.arc(kx, ky, 17, 0, Math.PI * 2);
+      if (on) { x.fillStyle = col; x.fill(); x.strokeStyle = "#fff"; x.beginPath(); x.moveTo(kx - 8, ky); x.lineTo(kx - 2, ky + 6); x.lineTo(kx + 9, ky - 6); }
+      x.stroke();
+    });
+    x.fillStyle = "rgba(255,236,239,.82)"; x.font = '400 22px "JetBrains Mono"';
+    x.textAlign = "left"; x.fillText("ORBIT/HABITS", 56, 150); x.textAlign = "right"; x.fillText("🔥 12 ДНІВ", PW - 56, 150);
+    x.textAlign = "left"; x.fillText("ТРИМАЙ КУРС", 56, PH - 120); x.textAlign = "right"; x.fillText("БЕЗ РЕЄСТРАЦІЇ", PW - 56, PH - 120);
     return c;
   }
 
@@ -262,7 +310,7 @@
   function loadTextures() {
     ITEMS.forEach((it, i) => {
       if (it.poster) {
-        const c = it.poster === "menu" ? posterMenu() : posterGame();
+        const c = it.poster === "menu" ? posterMenu() : it.poster === "orbit" ? posterOrbit() : posterGame();
         posterURL[i] = c.toDataURL("image/webp", .9);
         setTex(i, new THREE.CanvasTexture(c), PW / PH);
       } else {
