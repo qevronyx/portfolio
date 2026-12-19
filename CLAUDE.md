@@ -2,8 +2,8 @@
 
 Повноекранна WebGL-галерея на один екран. Внизу великий заголовок, вгорі навігація.
 - **Смуга карток.** 10 карток вигнуті «усмішкою».
-  - Перші 3 — мої проєкти: MenuQR, 3D-гра, Oat & Ember.
-  - Решта 7 — візуальні концепти «лабораторії». На сайті вони чесно позначені як КОНЦЕПТ.
+  - Перші 5 — мої проєкти: MenuQR, 3D-гра, Oat & Ember, Orbit, Verhola.
+  - Решта 5 — візуальні концепти «лабораторії». На сайті вони чесно позначені як КОНЦЕПТ.
 - **Скляний край.** Краї екрана заломлюють картки, як скляна лінза, з RGB-дисперсією.
 - **Світло по периметру.** Три кольорові плями (R, G, B) повільно пливуть уздовж країв.
 
@@ -47,5 +47,6 @@
 - MenuQR: https://menuqr-yura.netlify.app/
 - Лендинг Oat & Ember: https://qevronyx.github.io/oat-ember/ (код у ../landing, репозиторій qevronyx/oat-ember)
 - Трекер звичок Orbit: https://qevronyx.github.io/orbit/ (код у ../orbit, репозиторій qevronyx/orbit). Постер на canvas: posterOrbit().
+- Магазин Verhola: https://qevronyx.github.io/verhola/ (код у ../verhola, репозиторій qevronyx/verhola). Постер на canvas: posterShop().
 - Гра: 3D-гра з руйнуванням світу, .exe для ПК, онлайн-режим. Лаунчер — посилання на Google Drive в `ITEMS` і `index.html`.
 - Ім'я: yr. Telegram: @avryndex.

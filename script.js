@@ -42,12 +42,17 @@
       tags: ["React", "Vite", "WebGL", "Трекер"],
       go: ["https://qevronyx.github.io/orbit/", "Відкрити трекер ↗"],
     },
-    { code: "GLT PRFL", kind: "EXPERIMENT 05 · КОНЦЕПТ", img: lab("115951_dfbb63e2-69b4-466d-9ad7-f4f7de9cd24c"), desc: "<p>Портрет, розірваний власними артефактами стиснення.</p>" + LAB_NOTE, tags: ["Glitch", "Shader"] },
-    { code: "NBL BLB", kind: "EXPERIMENT 06 · КОНЦЕПТ", img: lab("115952_fa09b8fe-2f53-4d81-9284-5d78071532bd"), desc: "<p>Рідка метакуля, що перебудовується навколо крихітної туманності.</p>" + LAB_NOTE, tags: ["Metaball", "Raymarch"] },
-    { code: "DTH FRM", kind: "EXPERIMENT 07 · КОНЦЕПТ", img: lab("115951_23ecfa34-c7f3-4075-8dcb-d8e0e502fcba"), desc: "<p>Портрети, зібрані заново з блоків упорядкованого дизерингу.</p>" + LAB_NOTE, tags: ["Dither", "1-bit"] },
-    { code: "PXL GLPH", kind: "EXPERIMENT 08 · КОНЦЕПТ", img: lab("115844_f4f7427a-8b16-4e63-aa5c-b27873498709"), desc: "<p>8-бітний рушій гліфів, що перетворює звук на піксельний знак.</p>" + LAB_NOTE, tags: ["Pixel", "Audio"] },
-    { code: "CHR KNOT", kind: "EXPERIMENT 09 · КОНЦЕПТ", img: lab("115845_9e7421de-5902-47f8-81a3-d02392c56fb0"), desc: "<p>Нескінченний хромований вузол, що зав'язується наново в реальному часі.</p>" + LAB_NOTE, tags: ["Chrome", "Real-time"] },
-    { code: "MLT SPHR", kind: "EXPERIMENT 10 · КОНЦЕПТ", img: lab("115844_68bb6bd9-4c0b-4fa9-b6ae-e521d48fabeb"), desc: "<p>Каркасна планета, що тане в неонову калюжу.</p>" + LAB_NOTE, tags: ["Wireframe", "Neon"] },
+    {
+      code: "VRHL SHOP", name: "Verhola", kind: "PROJECT 05 · SHOP", poster: "shop",
+      desc: "<p>Демо-магазин одягу власного бренду: шість образів стоять по колу в 3D і самі змінюються, а натиск на модель відкриває її ближче з крапками на кожній речі.</p><p>Розмір обирається біля речі, весь образ — зі знижкою 10%, кошик зберігається в браузері. На телефоні образи стають у лінію, а розмір виїжджає шторкою знизу.</p>",
+      tags: ["JavaScript", "3D-карусель", "Магазин", "Кошик"],
+      go: ["https://qevronyx.github.io/verhola/", "Відкрити магазин ↗"],
+    },
+    { code: "GLT PRFL", kind: "EXPERIMENT 06 · КОНЦЕПТ", img: lab("115951_dfbb63e2-69b4-466d-9ad7-f4f7de9cd24c"), desc: "<p>Портрет, розірваний власними артефактами стиснення.</p>" + LAB_NOTE, tags: ["Glitch", "Shader"] },
+    { code: "NBL BLB", kind: "EXPERIMENT 07 · КОНЦЕПТ", img: lab("115952_fa09b8fe-2f53-4d81-9284-5d78071532bd"), desc: "<p>Рідка метакуля, що перебудовується навколо крихітної туманності.</p>" + LAB_NOTE, tags: ["Metaball", "Raymarch"] },
+    { code: "DTH FRM", kind: "EXPERIMENT 08 · КОНЦЕПТ", img: lab("115951_23ecfa34-c7f3-4075-8dcb-d8e0e502fcba"), desc: "<p>Портрети, зібрані заново з блоків упорядкованого дизерингу.</p>" + LAB_NOTE, tags: ["Dither", "1-bit"] },
+    { code: "PXL GLPH", kind: "EXPERIMENT 09 · КОНЦЕПТ", img: lab("115844_f4f7427a-8b16-4e63-aa5c-b27873498709"), desc: "<p>8-бітний рушій гліфів, що перетворює звук на піксельний знак.</p>" + LAB_NOTE, tags: ["Pixel", "Audio"] },
+    { code: "CHR KNOT", kind: "EXPERIMENT 10 · КОНЦЕПТ", img: lab("115845_9e7421de-5902-47f8-81a3-d02392c56fb0"), desc: "<p>Нескінченний хромований вузол, що зав'язується наново в реальному часі.</p>" + LAB_NOTE, tags: ["Chrome", "Real-time"] },
   ];
   ITEMS.forEach((it) => { it.name ??= it.code; });
   const N = ITEMS.length, COPIES = 3;
@@ -145,6 +150,45 @@
     x.fillStyle = "rgba(255,236,239,.82)"; x.font = '400 22px "JetBrains Mono"';
     x.textAlign = "left"; x.fillText("ORBIT/HABITS", 56, 150); x.textAlign = "right"; x.fillText("🔥 12 ДНІВ", PW - 56, 150);
     x.textAlign = "left"; x.fillText("ТРИМАЙ КУРС", 56, PH - 120); x.textAlign = "right"; x.fillText("БЕЗ РЕЄСТРАЦІЇ", PW - 56, PH - 120);
+    return c;
+  }
+
+  function posterShop() {
+    const c = canvas(), x = c.getContext("2d");
+    const bg = x.createLinearGradient(0, 0, 0, PH);
+    bg.addColorStop(0, "#f6f4f0"); bg.addColorStop(1, "#e7e3dc");
+    x.fillStyle = bg; x.fillRect(0, 0, PW, PH);
+    // Тіні на підлозі й фігури по колу: центральна чітка, бічні бліді
+    const figs = [[.16, .62, .35], [.84, .62, .35], [.32, .78, .6], [.68, .78, .6], [.5, 1, 1]];
+    const floor = PH * .66;
+    for (const [fx, s, a] of figs) {
+      const cx = fx * PW, h = 560 * s, w = h * .34, top = floor - h;
+      x.globalAlpha = a * .5; x.fillStyle = "#000";
+      x.beginPath(); x.ellipse(cx, floor + 6, w * .7, 14 * s, 0, 0, Math.PI * 2); x.fill();
+      x.globalAlpha = a;
+      x.fillStyle = s === 1 ? "#2b2b2b" : "#8d8a85";
+      x.beginPath(); x.arc(cx, top + w * .32, w * .26, 0, Math.PI * 2); x.fill();
+      x.fillStyle = s === 1 ? "#5a6b45" : "#b4b0a8";
+      x.beginPath(); x.roundRect(cx - w / 2, top + w * .66, w, h * .38, 22 * s); x.fill();
+      x.fillStyle = s === 1 ? "#8a6a4a" : "#c9c4bb";
+      x.fillRect(cx - w * .42, top + w * .66 + h * .37, w * .38, h * .42);
+      x.fillRect(cx + w * .04, top + w * .66 + h * .37, w * .38, h * .42);
+      x.fillStyle = s === 1 ? "#f2efe9" : "#d9d5ce";
+      x.beginPath(); x.roundRect(cx - w * .5, floor - 22 * s, w * .48, 22 * s, 8); x.fill();
+      x.beginPath(); x.roundRect(cx + w * .02, floor - 22 * s, w * .48, 22 * s, 8); x.fill();
+    }
+    x.globalAlpha = 1;
+    // Крапки на центральній фігурі
+    [[.5, .36], [.53, .5], [.47, .655]].forEach(([px, py], k) => {
+      x.fillStyle = "#fff"; x.beginPath(); x.arc(px * PW, py * PH, 20, 0, Math.PI * 2); x.fill();
+      x.fillStyle = "#111"; x.font = '500 20px "JetBrains Mono"'; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(k + 1), px * PW, py * PH + 1);
+    });
+    // Кнопка «весь образ»
+    x.fillStyle = "#111"; x.beginPath(); x.roundRect(56, PH - 250, PW - 112, 84, 4); x.fill();
+    x.fillStyle = "#fff"; x.font = '400 26px "JetBrains Mono"'; x.textAlign = "center"; x.fillText("ВЕСЬ ОБРАЗ — 6 993 ₴", PW / 2, PH - 207);
+    x.fillStyle = "#111"; x.font = '400 22px "JetBrains Mono"'; x.textBaseline = "middle";
+    x.textAlign = "left"; x.fillText("VERHOLA", 56, 150); x.textAlign = "right"; x.fillText("01 / 06", PW - 56, 150);
+    x.textAlign = "left"; x.fillText("ПРИМІРЯЙ ОБРАЗ", 56, PH - 110); x.textAlign = "right"; x.fillText("−10%", PW - 56, PH - 110);
     return c;
   }
 
@@ -310,7 +354,7 @@
   function loadTextures() {
     ITEMS.forEach((it, i) => {
       if (it.poster) {
-        const c = it.poster === "menu" ? posterMenu() : it.poster === "orbit" ? posterOrbit() : posterGame();
+        const c = it.poster === "menu" ? posterMenu() : it.poster === "orbit" ? posterOrbit() : it.poster === "shop" ? posterShop() : posterGame();
         posterURL[i] = c.toDataURL("image/webp", .9);
         setTex(i, new THREE.CanvasTexture(c), PW / PH);
       } else {
